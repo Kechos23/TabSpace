@@ -1,5 +1,5 @@
 import { sameMembers, sameOrder } from "./policy.js";
-import { applyGesture } from "./grouping.js";
+import { applyGesture, visibleTabStrip } from "./grouping.js";
 export async function startDragGroupController(dragConfig) {
   const documentUI = !dragConfig.manager;
   const fields = {};
@@ -44,7 +44,7 @@ export async function startDragGroupController(dragConfig) {
   const stateText = (text) => {
     $("status").textContent = text;
   };
-  const snapshot = async () => {
+  const snapshot = async (requireSingleSelection = false) => {
     const window = await chrome.windows.get(windowId);
     if (window.incognito || window.type !== "normal")
       throw new Error("Use a normal window.");
@@ -55,22 +55,14 @@ export async function startDragGroupController(dragConfig) {
       throw new Error(
         gate.error || "TabSpace is busy; drag grouping is paused.",
       );
-    const tabs = (await chrome.tabs.query({ windowId })).sort(
-      (a, b) => a.index - b.index,
-    );
+    const tabs = await visibleTabStrip(windowId, requireSingleSelection);
     if (!tabs.some((t) => t.id === beaconId && t.pinned))
       throw new Error("Keep the controller pinned in its original window.");
     return {
       windowId,
       beaconId,
       ...(gate ? { epoch: gate.epoch } : {}),
-      tabs: tabs.map((t) => ({
-        id: t.id,
-        index: t.index,
-        pinned: t.pinned,
-        groupId: t.groupId,
-        highlighted: t.highlighted,
-      })),
+      tabs,
     };
   };
   function transmit(message) {
@@ -138,7 +130,7 @@ export async function startDragGroupController(dragConfig) {
     accepted = undefined;
     try {
       await applyGesture(message, capture, {
-        snapshot,
+        snapshot: () => snapshot(true),
         focused: async () => (await chrome.windows.get(windowId)).focused,
         enabled: () => !stopped,
         createGroup: async (options) => {

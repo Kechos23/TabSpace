@@ -1,3 +1,16 @@
+export function visibleTabStrip(
+  windowId: number,
+  requireSingleSelection?: boolean,
+): Promise<
+  {
+    id: number | undefined;
+    index: number;
+    pinned: boolean;
+    groupId: number;
+    highlighted: boolean;
+  }[]
+>;
+
 export function applyGesture(
   message: any,
   capture: any,

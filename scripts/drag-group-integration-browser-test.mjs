@@ -55,6 +55,7 @@ try {
             });
           if (m.type === "snapshot") {
             f.snapshots++;
+            f.lastSnapshot = m;
             emit({
               protocolVersion: 1,
               type: "status",
@@ -134,6 +135,23 @@ try {
     action: "ungroup",
     payload: { ids },
   });
+  const hidden = await manager.evaluate(async () => {
+    const { windowId } = await chrome.tabs.getCurrent();
+    const tabs = [];
+    for (const suffix of ["hidden-a", "hidden-b"])
+      tabs.push(
+        await chrome.tabs.create({
+          windowId,
+          index: 1,
+          url: `https://drag.test/${suffix}`,
+          active: false,
+        }),
+      );
+    const tabIds = tabs.map((tab) => tab.id);
+    const groupId = await chrome.tabs.group({ tabIds });
+    await chrome.tabGroups.update(groupId, { collapsed: true });
+    return { tabIds, groupId };
+  });
   const managersBefore = context
     .pages()
     .filter((p) => p.url().startsWith(base + "index.html")).length;
@@ -158,6 +176,15 @@ try {
     .poll(() => manager.evaluate(() => window.dragFixture.snapshots))
     .toBeGreaterThan(0);
   assert((await manager.title()).startsWith("TabSpace · DG:"));
+  const strip = await manager.evaluate(
+    () => window.dragFixture.lastSnapshot.tabs,
+  );
+  assert(ids.every((id) => strip.some((tab) => tab.id === id)));
+  assert(hidden.tabIds.every((id) => !strip.some((tab) => tab.id === id)));
+  assert.deepEqual(
+    strip.map((tab) => tab.index),
+    strip.map((_, index) => index),
+  );
   const result = await controller.evaluate(async (ids) => {
     const tab = await chrome.tabs.getCurrent();
     await chrome.tabs.update(ids[0], { active: true });
@@ -168,15 +195,7 @@ try {
       beaconId: tab.id,
     });
     if (gate.error) throw Error(gate.error);
-    const tabs = (await chrome.tabs.query({ windowId: tab.windowId }))
-      .sort((a, b) => a.index - b.index)
-      .map((t) => ({
-        id: t.id,
-        index: t.index,
-        pinned: t.pinned,
-        groupId: t.groupId,
-        highlighted: t.highlighted,
-      }));
+    const tabs = window.dragFixture.lastSnapshot.tabs;
     const intent = {
       protocolVersion: 1,
       type: "gesture",
@@ -210,6 +229,20 @@ try {
     result.groupId,
   );
   assert.deepEqual(native.map((t) => t.id).sort(), ids.sort());
+  const previous = await manager.evaluate(
+    async (id) => ({
+      collapsed: (await chrome.tabGroups.get(id)).collapsed,
+      memberIds: (await chrome.tabs.query({ groupId: id })).map(
+        (tab) => tab.id,
+      ),
+    }),
+    hidden.groupId,
+  );
+  assert.equal(previous.collapsed, true);
+  assert.deepEqual(previous.memberIds.sort(), hidden.tabIds.sort());
+  console.log(
+    "PASS Separate Chrome group created while the previous group stays collapsed",
+  );
   const blocked = await manager.evaluate(() =>
     chrome.runtime.sendMessage({
       type: "dragGroup:context",

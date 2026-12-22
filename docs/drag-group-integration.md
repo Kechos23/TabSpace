@@ -22,4 +22,4 @@ Automatically created managers/controllers in proven tear-out windows retire whe
 
 ## Supported scope
 
-Only ordinary visible, unpinned/ungrouped pairs in the same verified window are supported. Incognito, overflow, hidden F11 strips, elevated Chrome, multiple selected tabs and cross-window gestures are excluded. Broader physical mouse/DPI/multi-monitor acceptance is separate from automated protocol/policy/browser tests. See [known limits](KNOWN_LIMITATIONS.md) and [validation](validation/README.md).
+Only ordinary visible, unpinned/ungrouped pairs in the same verified window are supported. Existing groups can stay collapsed while you create another group. Incognito, overflow, hidden F11 strips, elevated Chrome, multiple selected tabs and cross-window gestures are excluded. Broader physical mouse/DPI/multi-monitor acceptance is separate from automated protocol/policy/browser tests. See [known limits](KNOWN_LIMITATIONS.md) and [validation](validation/README.md).

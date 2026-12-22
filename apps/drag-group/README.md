@@ -13,6 +13,8 @@ Use one active edition. Requires Windows x64, Chrome 116+ and .NET 10 Desktop Ru
 
 ## Use
 
+Existing groups can stay collapsed while you create another group from two visible, ungrouped tabs.
+
 Drag a single unpinned, ungrouped tab over an eligible tab in the same visible strip. Feedback appears after a short dwell; release to group or move back to cancel. Holds are bounded to 30 seconds. Incognito, overflow, hidden F11 strips, elevated Chrome, multiple selection and cross-window dragging are excluded.
 
 For repair/update, pause Drag Group and rerun Setup. Remove the managed helper through Windows Settings → Apps. Your Chrome data and TabSpace collection are not removed by helper uninstall.

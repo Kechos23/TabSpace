@@ -105,6 +105,7 @@ beforeEach(async () => {
       query: async () => browserTabs(),
       group: f.group,
     },
+    tabGroups: { query: async () => [] },
     windows: {
       get: async () => ({ type: "normal", incognito: false, focused: true }),
     },

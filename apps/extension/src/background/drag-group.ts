@@ -2,7 +2,10 @@ import { z } from "zod";
 import { repository as repo } from "../../../../packages/persistence/repository";
 import { startDragGroupWorker } from "../../../drag-group/extension/lifecycle.js";
 import { validateIntent } from "../../../drag-group/extension/policy.js";
-import { applyGesture } from "../../../drag-group/extension/grouping.js";
+import {
+  applyGesture,
+  visibleTabStrip,
+} from "../../../drag-group/extension/grouping.js";
 import { bindDragGroup, live, registerManagerLifecycle } from "./browser";
 import { sessionStatus, syncSessions } from "./sessions";
 declare const __DRAG_GROUP_STANDALONE_ID__: string;
@@ -200,19 +203,10 @@ export function createDragGroupIntegration(
           enabled: unchanged,
           snapshot: async () => {
             await trusted(sender, m.capture.windowId, m.capture.beaconId);
-            const tabs = (
-              await chrome.tabs.query({ windowId: m.capture.windowId })
-            ).sort((a, b) => a.index - b.index);
             return {
               windowId: m.capture.windowId,
               beaconId: m.capture.beaconId,
-              tabs: tabs.map((t) => ({
-                id: t.id!,
-                index: t.index,
-                pinned: t.pinned,
-                groupId: t.groupId,
-                highlighted: t.highlighted,
-              })),
+              tabs: await visibleTabStrip(m.capture.windowId, true),
             };
           },
           focused: async () =>
@@ -233,9 +227,7 @@ export function createDragGroupIntegration(
               throw Error("Tabs belong to different Spaces.");
             if (!unchanged())
               throw Error("TabSpace session changed during the gesture.");
-            const tabs = (
-              await chrome.tabs.query({ windowId: m.capture.windowId })
-            ).sort((a, b) => a.index - b.index);
+            const tabs = await visibleTabStrip(m.capture.windowId, true);
             const focused = (await chrome.windows.get(m.capture.windowId))
               .focused;
             validateIntent(
