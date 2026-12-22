@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-22T20:28:51.444Z",
+  "version": "0.18.6",
+  "passed": true,
+  "windowsGate": {
+    "checks": 30,
+    "results": [
+      {
+        "name": "typecheck",
+        "passed": true,
+        "milliseconds": 508
+      },
+      {
+        "name": "domain tests",
+        "passed": true,
+        "milliseconds": 16542
+      },
+      {
+        "name": "Drag Group JavaScript",
+        "passed": true,
+        "milliseconds": 274
+      },
+      {
+        "name": "build",
+        "passed": true,
+        "milliseconds": 926
+      },
+      {
+        "name": "manifest/CSP",
+        "passed": true,
+        "milliseconds": 1942
+      },
+      {
+        "name": "Drag Group native core",
+        "passed": true,
+        "milliseconds": 6070
+      },
+      {
+        "name": "Drag Group native protocol",
+        "passed": true,
+        "milliseconds": 1061
+      },
+      {
+        "name": "import-coordination-test",
+        "passed": true,
+        "milliseconds": 2441
+      },
+      {
+        "name": "storage-maintenance-browser-test",
+        "passed": true,
+        "milliseconds": 1975
+      },
+      {
+        "name": "cloud-sync-browser-test",
+        "passed": true,
+        "milliseconds": 9181
+      },
+      {
+        "name": "review-fixes-browser-test",
+        "passed": true,
+        "milliseconds": 3119
+      },
+      {
+        "name": "browsing-lifecycle-test",
+        "passed": true,
+        "milliseconds": 13140
+      },
+      {
+        "name": "browsing-pwa-test",
+        "passed": true,
+        "milliseconds": 39049
+      },
+      {
+        "name": "session-browser-test",
+        "passed": true
+      },
+      {
+        "name": "notes-workspace-test",
+        "passed": true,
+        "milliseconds": 5024
+      },
+      {
+        "name": "resources-browser-test",
+        "passed": true,
+        "milliseconds": 10067
+      },
+      {
+        "name": "tasks-workspace-test",
+        "passed": true,
+        "milliseconds": 5861
+      },
+      {
+        "name": "performance-browser-test",
+        "passed": true,
+        "milliseconds": 10252
+      },
+      {
+        "name": "recovery-browser-test",
+        "passed": true,
+        "milliseconds": 3321
+      },
+      {
+        "name": "lock-space-test",
+        "passed": true,
+        "milliseconds": 11599
+      },
+      {
+        "name": "popup-browser-test",
+        "passed": true,
+        "milliseconds": 32806
+      },
+      {
+        "name": "space-details-browser-test",
+        "passed": true,
+        "milliseconds": 5115
+      },
+      {
+        "name": "sidebar-ui-test",
+        "passed": true,
+        "milliseconds": 11112
+      },
+      {
+        "name": "sidebar-space-drop-test",
+        "passed": true,
+        "milliseconds": 3636
+      },
+      {
+        "name": "copy-sidebar-test",
+        "passed": true,
+        "milliseconds": 18798
+      },
+      {
+        "name": "sidepanel-ui-test",
+        "passed": true,
+        "milliseconds": 3631
+      },
+      {
+        "name": "grouped-tabs-ui-test",
+        "passed": true,
+        "milliseconds": 3344
+      },
+      {
+        "name": "manager-icons-browser-test",
+        "passed": true,
+        "milliseconds": 6298
+      },
+      {
+        "name": "manager-lifecycle-browser-test",
+        "passed": true,
+        "milliseconds": 4631
+      },
+      {
+        "name": "drag-group-integration-browser-test",
+        "passed": true,
+        "milliseconds": 2490
+      }
+    ]
+  },
+  "unitTests": 145,
+  "developmentCleanupTests": 7,
+  "validationNote": "The initial sidebar fixture timed out at the same step on 0.18.5 and 0.18.6. The test selector was corrected to address the saved tab directly. All checks passed across the initial run, the corrected session check and the continuation.",
+  "dragGroupRegression": "Real Chromium grouping of two visible tabs beside an existing collapsed group, preserving the original state and members. Native signal simulated in the automated check; physical gesture confirmed separately by the user in installed Chrome before packaging.",
+  "unchangedHelper": {
+    "version": "1.0.0",
+    "native": "0.1.21",
+    "sha256": "09fa2ccaf90332cf477e6df5baf72a7713a61621c571b86370a365abbcf34b48",
+    "validation": "installer.json"
+  },
+  "files": [
+    {
+      "name": "TabSpace-0.18.6.zip",
+      "bytes": 637304,
+      "sha256": "2e2a104034fd8392bd81620a43f56dd6bcff8454048c56ee861ff15f73d676de"
+    },
+    {
+      "name": "DragGroup-Helper-Setup-1.0.0.exe",
+      "bytes": 2403805,
+      "sha256": "09fa2ccaf90332cf477e6df5baf72a7713a61621c571b86370a365abbcf34b48"
+    }
+  ],
+  "manualLimits": "Isolated Chromium fixtures do not replace installed-Chrome toolbar or physical native-mouse acceptance."
+}

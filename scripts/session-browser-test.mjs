@@ -667,16 +667,16 @@ try {
   });
   if ((await savedToggle.getAttribute("aria-expanded")) !== "true")
     await savedToggle.click();
-  const appendIndex = state.spaceTabs[B].findIndex(
-    (tab) => tab.url === "https://session.test/append",
+  assert(
+    state.spaceTabs[B].some(
+      (tab) => tab.url === "https://session.test/append" && !tab.live,
+    ),
   );
-  assert(appendIndex >= 0);
   const sessionBindingsBeforeOpen = JSON.stringify(state.sessions);
   await bTree
-    .locator(".space-tabs li")
-    .nth(appendIndex)
-    .locator("button")
-    .first()
+    .locator(
+      '.space-tabs button.saved-tab[title*="https://session.test/append"]',
+    )
     .click();
   await eventually(
     load,

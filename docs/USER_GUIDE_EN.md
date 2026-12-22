@@ -2,11 +2,11 @@
 
 ## Downloads
 
-- **TabSpace-0.18.4.zip** — the recommended extension. It keeps your existing Chrome new-tab page.
+- **TabSpace-0.18.6.zip** — the recommended extension. It keeps your existing Chrome new-tab page.
 - **DragGroup-Helper-Setup-1.0.0.exe** — optional Windows helper installer for integrated or standalone Drag Group.
 - **TabSpace-SHA256SUMS.txt** — checksums for these downloads.
 
-Download from the [TabSpace release](https://github.com/Kechos23/TabSpace/releases/tag/tabspace-v0.18.4). Installation guides and validation are linked from its description. Licenses and third-party notices are included inside the extension and helper packages.
+Download from the [TabSpace release](https://github.com/Kechos23/TabSpace/releases/tag/tabspace-v0.18.6). Installation guides and validation are linked from its description. Licenses and third-party notices are included inside the extension and helper packages.
 
 ## Install TabSpace
 

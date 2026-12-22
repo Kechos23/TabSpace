@@ -1,5 +1,10 @@
 # Changelog
 
+## TabSpace 0.18.6
+
+- Create a new Drag Group from two visible, ungrouped tabs while existing Chrome tab groups stay collapsed.
+- Check the visible strip at gesture validation so a visibility change can cancel a stale gesture.
+
 ## TabSpace 0.18.5 — save the current window in place
 
 - Save window as Space immediately promotes the current Unsaved Space and binds the existing window without reloading, recreating or moving its tabs.

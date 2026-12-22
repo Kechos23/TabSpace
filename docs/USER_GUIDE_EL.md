@@ -2,11 +2,11 @@
 
 ## Ποιο αρχείο χρειάζομαι;
 
-- **TabSpace-0.18.4.zip** — το extension, χωρίς αλλαγή της σελίδας νέας καρτέλας του Chrome.
+- **TabSpace-0.18.6.zip** — το extension, χωρίς αλλαγή της σελίδας νέας καρτέλας του Chrome.
 - **DragGroup-Helper-Setup-1.0.0.exe** — προαιρετικός installer helper για το ενσωματωμένο ή το standalone Drag Group.
 - **TabSpace-SHA256SUMS.txt** — checksums των δύο downloads.
 
-Κατέβασε τα αρχεία από το [release του TabSpace](https://github.com/Kechos23/TabSpace/releases/tag/tabspace-v0.18.4). Οι οδηγοί και οι έλεγχοι συνδέονται από την περιγραφή του release. Οι άδειες και τα third-party notices περιλαμβάνονται ήδη στα πακέτα.
+Κατέβασε τα αρχεία από το [release του TabSpace](https://github.com/Kechos23/TabSpace/releases/tag/tabspace-v0.18.6). Οι οδηγοί και οι έλεγχοι συνδέονται από την περιγραφή του release. Οι άδειες και τα third-party notices περιλαμβάνονται ήδη στα πακέτα.
 
 ## Εγκατάσταση TabSpace
 

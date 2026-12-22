@@ -1,5 +1,9 @@
 # Release validation
 
+## TabSpace 0.18.6
+
+[Release validation and checksums](tabspace-0.18.6.json) cover Drag Group beside collapsed Chrome groups. The Chromium regression checks the visible-tab mapping and creates a separate group while preserving the original group and its collapsed state.
+
 ## TabSpace 0.18.5
 
 [Patch validation and checksums](tabspace-0.18.5.json) cover the new in-place window save, unchanged live documents and immediate manager favicon, with 145 unit tests and the full Windows gate. The shared installer is reused byte-for-byte from 0.18.4; its original acceptance evidence remains linked below.
